@@ -160,7 +160,7 @@ const pu=(c[cP]||'').trim(),py=id(pu,/(?:youtu\.be\/|v=|shorts\/|live\/)([\w-]{1
 e.e.push([sid,n(c[cH])*3600+n(c[cI])*60+n(c[cJ]),d])}
 const top=o=>Object.keys(o).sort((x,y)=>o[y]-o[x])[0];
 return[...g].map(([t,e])=>{const y=top(e.y);return[t,top(e.a)||'',e.k,y?'https://youtu.be/'+y:(e.n||null),y||null,e.e,e.p]})}
-function setMeta(){const m=S.flatMap(s=>s.e.map(e=>e[2])).filter(Boolean).sort().pop();$('upd').textContent=[m?'更新日 '+m:'',st].filter(Boolean).join(' ・ ')}
+function setMeta(){const m=S.flatMap(s=>s.e.map(e=>e[2])).filter(Boolean).sort().pop();$('upd').textContent=m?'更新日 '+m:''}
 $('top').onclick=()=>window.scrollTo({top:0});
 $('bot').onclick=()=>{if($('banner').style.display!=='flex')while(shown<cur.length)more();scrollTo({top:document.body.scrollHeight,behavior:'instant'})};
 const nav=()=>{$('top').style.display=scrollY>600?'block':'none';$('bot').style.display=shown>=cur.length&&innerHeight+scrollY>=document.body.scrollHeight-80?'none':'block'};
