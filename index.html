@@ -52,7 +52,8 @@ footer{text-align:center;color:var(--sub);font-size:12px;opacity:.75;padding:0 1
 #top{display:none}
 #top:hover,#bot:hover{background:var(--ln)}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-@media(max-width:700px){.pinc{flex-basis:170px;width:170px}header{flex-wrap:wrap;gap:8px}h1{font-size:16px;flex:1}.sw{order:3;flex-basis:100%;max-width:none}.song{flex-basis:150px;width:150px}.strs .c{flex-basis:170px;width:170px}.row{gap:10px}}
+@media(max-width:700px){.pinc{flex-basis:150px;width:150px}header{flex-wrap:wrap;gap:8px}h1{font-size:16px;flex:1}.sw{order:3;flex-basis:100%;max-width:none}.song{flex-basis:150px;width:150px}.strs .c{flex-basis:170px;width:170px}.row{gap:10px}}
+@media(max-width:900px){.row.hp{overflow-x:auto;scrollbar-width:thin}.row.hp .strs{display:contents}.row.hp .song{position:sticky;left:0;z-index:1;background:var(--bg);box-shadow:10px 0 8px var(--bg)}}
 </style>
 </head>
 <body>
@@ -112,7 +113,7 @@ function row(r,pick){const s=r.s,hs=r.hit,es=s.e.slice().sort((a,b)=>!a[2]?1:!b[
 const th=s.y?`<a class="th" href="${esc(s.u||'#')}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/${s.y}/hqdefault.jpg" alt=""></a>`:`<a class="th" href="${esc(s.u||'#')}" target="_blank" rel="noopener"><span class="nn">ニコニコ動画</span></a>`;
 const cs=es.map(e=>`<div class="c${hs&&hs.has(e)?' hit':''}"><a class="th" href="${ytu(e[0],e[1])}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/${e[0]}/hqdefault.jpg" alt=""><span class="bd">${tm(e[1])}</span></a><div class="dt">${e[2]||'日付不明'}</div></div>`).join('');
 const pn=s.p?`<div class="c pinc"><a class="th" href="${esc(s.p[1])}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/${s.p[0]}/hqdefault.jpg" alt=""><span class="bd">固定</span></a><div class="dt">${esc(s.p[2]||'固定動画')}</div></div>`:'';
-return`<section class="row${pick?' pick':''}"><div class="song">${th}<div class="ti">${esc(s.t)}</div><div class="ar">${esc(s.a)}</div><div class="cnt">${s.e.length}回</div></div>${pn}<div class="strs">${cs}</div></section>`}
+return`<section class="row${pick?' pick':''}${s.p?' hp':''}"><div class="song">${th}<div class="ti">${esc(s.t)}</div><div class="ar">${esc(s.a)}</div><div class="cnt">${s.e.length}回</div></div>${pn}<div class="strs">${cs}</div></section>`}
 let cur=[],shown=0,CH=30,hd=1,pickR=null,noScroll=false;
 const so={new:(a,b)=>b.s.last.localeCompare(a.s.last),cnt:(a,b)=>b.s.e.length-a.s.e.length,name:(a,b)=>a.s.nt.localeCompare(b.s.nt,'ja'),old:(a,b)=>a.s.first.localeCompare(b.s.first)};
 function apply(){const qs=$('q').value.trim(),r=search(qs);
